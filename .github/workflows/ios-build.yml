@@ -1,0 +1,78 @@
+name: iOS unsigned IPA trial
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Check offline resources and Xcode
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          test -s ios/web/index.html
+          test -s ios/Assets.xcassets/AppIcon.appiconset/AppIcon.png
+          shasum -a 256 ios/web/index.html
+          xcodebuild -list -project ios/ElectroCalc.xcodeproj
+
+      - name: Build unsigned iPhone device app
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild -project ios/ElectroCalc.xcodeproj \
+            -scheme ElectroCalc -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/electrocalc-build" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY='' \
+            build
+
+      - name: Verify the device app and package unsigned IPA
+        shell: bash
+        run: |
+          set -euo pipefail
+          app="$RUNNER_TEMP/electrocalc-build/Build/Products/Release-iphoneos/ElectroCalc.app"
+          test -d "$app"
+          test -s "$app/web/index.html"
+          cmp ios/web/index.html "$app/web/index.html"
+          plist="$app/Info.plist"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$plist")" = com.electrocalc.app
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleDisplayName' "$plist")" = Электрокалькулятор
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleSupportedPlatforms:0' "$plist")" = iPhoneOS
+          bin="$app/$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$plist")"
+          test -x "$bin"
+          lipo -archs "$bin" | tee "$RUNNER_TEMP/electrocalc-archs.txt"
+          grep -qw arm64 "$RUNNER_TEMP/electrocalc-archs.txt"
+          if grep -qw x86_64 "$RUNNER_TEMP/electrocalc-archs.txt"; then
+            echo "Unexpected simulator architecture in device build" >&2
+            exit 1
+          fi
+          file "$bin"
+          /usr/libexec/PlistBuddy -c 'Print :MinimumOSVersion' "$plist"
+          staging="$RUNNER_TEMP/unsigned-ipa"
+          mkdir -p "$staging/Payload" "$GITHUB_WORKSPACE/ios-artifacts"
+          ditto "$app" "$staging/Payload/ElectroCalc.app"
+          ipa="$GITHUB_WORKSPACE/ios-artifacts/ElectroCalc-unsigned.ipa"
+          (cd "$staging" && ditto -c -k --keepParent Payload "$ipa")
+          unzip -tq "$ipa"
+          unzip -Z1 "$ipa" | grep -Fx 'Payload/ElectroCalc.app/Info.plist'
+          unzip -Z1 "$ipa" | grep -Fx 'Payload/ElectroCalc.app/web/index.html'
+          shasum -a 256 "$ipa" | tee "$GITHUB_WORKSPACE/ios-artifacts/ElectroCalc-unsigned.ipa.sha256"
+
+      - name: Upload unsigned IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: ElectroCalc-iOS-unsigned
+          path: ios-artifacts/
+          if-no-files-found: error
+          retention-days: 7
