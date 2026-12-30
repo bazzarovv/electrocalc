@@ -15,3 +15,8 @@ local.properties
 *.pem
 *.key
 *.ipa
+
+*.bak
+*.bak-*
+*.prebrand-*
+

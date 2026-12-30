@@ -1,0 +1,26 @@
+{
+  "name": "E-Cal — Электрокалькулятор",
+  "short_name": "E-Cal",
+  "description": "Длительный ток, момент затяжки и справочник электротехнических соединений",
+  "lang": "ru",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#087564",
+  "background_color": "#eef4f3",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

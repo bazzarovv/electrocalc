@@ -1,4 +1,4 @@
-# Android — Электрокалькулятор
+# Android — E-Cal
 
 Native Android wrapper for the offline calculator in `../web/index.html`. Package: `com.electrocalc.app`, min Android 6.0 (API 23), target SDK 34. Only local HTML is executed; network/file access denied. Source links open the system browser.
 

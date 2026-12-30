@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="n d">
+<title id="n">E-Cal — круглая безопасная композиция</title><desc id="d">Габариты исходной плоской медной шины сохранены; три кабеля с кольцевыми наконечниками и шестигранными болтами образуют E.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#20554A"/><stop offset="1" stop-color="#12332E"/></linearGradient>
+<!-- The original B terminal scaled 0.9 about its bolt center to avoid overlap. -->
+<g id="lug" transform="translate(609 494) scale(.9) translate(-609 -494)">
+<rect x="307" y="458" width="92" height="72" rx="17" fill="#B56B3D"/>
+<path d="M443 451h38c23-50 71-80 128-80a123 123 0 1 1 0 246c-57 0-105-30-128-80h-38Z" fill="#82978D" transform="translate(0 8)"/>
+<path d="M443 451h38c23-50 71-80 128-80a123 123 0 1 1 0 246c-57 0-105-30-128-80h-38Z" fill="#DCE6DF" stroke="#F4F7E9" stroke-width="6"/>
+<rect x="349" y="433" width="146" height="122" rx="28" fill="#96AEA1" transform="translate(0 6)"/>
+<rect x="349" y="433" width="146" height="122" rx="28" fill="#DFE9DB"/>
+<path d="M377 445v98M407 445v98M463 445v98" stroke="#96AFA2" stroke-width="8" stroke-linecap="round"/>
+<circle cx="609" cy="494" r="79" fill="#9AAFA5" stroke="#F6F6EA" stroke-width="8"/>
+<circle cx="609" cy="494" r="58" fill="#244A40"/>
+<path d="M609 431 664 462v64l-55 31-55-31v-64Z" fill="#2D5047" stroke="#DDEDE0" stroke-width="8" stroke-linejoin="round"/>
+<circle cx="609" cy="494" r="16" fill="#8BAA9B"/>
+</g></defs>
+<path fill="url(#bg)" d="M512 0a512 512 0 1 1 0 1024 512 512 0 0 1 0-1024Z"/>
+<!-- Mirrored B: the same plate and cable dimensions, three terminals. -->
+<g transform="translate(512 512) scale(.88) translate(-512 -512)"><g transform="translate(932 0) scale(-1 1)">
+<rect x="464" y="142" width="290" height="742" rx="58" fill="#A9613B"/>
+<rect x="464" y="132" width="290" height="724" rx="58" fill="#DA9860" stroke="#F0BA82" stroke-width="5"/>
+<g fill="none" stroke-linecap="round">
+<path d="M146 245h202M235 494h113M146 743h202" stroke="#13362E" stroke-width="130"/>
+<path d="M146 245h202M235 494h113M146 743h202" stroke="#9DCCA7" stroke-width="114"/>
+<path d="M152 228h160M241 477h71M152 726h160" stroke="#D3E5BC" stroke-width="10"/>
+</g>
+<use href="#lug" transform="translate(0 -249)"/>
+<use href="#lug"/>
+<use href="#lug" transform="translate(0 249)"/>
+</g></g>
+</svg>
